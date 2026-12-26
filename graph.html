@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Map of the library, Idealisms Working Group</title><style>@font-face{font-family:'ET Book';src:url(fonts/et-book-roman-old-style-figures.woff) format('woff');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0-2038,U+203B-10FFFF}@font-face{font-family:'ET Book';src:url(fonts/et-book-display-italic-old-style-figures.woff) format('woff');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0-2038,U+203B-10FFFF}@font-face{font-family:'ET Book';src:url(fonts/et-book-semi-bold-old-style-figures.woff) format('woff');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0-2038,U+203B-10FFFF}@font-face{font-family:'ET Book Lining';src:url(fonts/et-book-roman-line-figures.woff) format('woff');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0-2038,U+203B-10FFFF}
+:root{--paper:#FFFFFF;--panel:#F6F5F3;--ink:#1C1B19;--muted:#5E5A52;--rule:#E8E4DA;--primary:#315483;--primary-hover:#284670;--primary-tint:#EEF2F8;--mark:#8E3B2F;--error:#A3312A;--success:#2E6A53;--spine-edge:transparent;color-scheme:light;--font:"ET Book",Palatino,"Palatino Linotype",Georgia,serif;--font-lining:"ET Book Lining","ET Book",Palatino,Georgia,serif;
+--t-display:54px;--t-h2:30px;--t-h3:22px;--t-lead:20px;--t-body:17px;--t-small:15px;--t-tiny:13px;
+--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:22px;--s-6:32px;--s-7:44px;--s-8:64px;--s-9:80px;--radius:4px;--radius-panel:6px;--content:1136px;--gutter:72px;--bar-h:65px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#15171C;--panel:#1D2027;--ink:#ECE8E1;--muted:#A7A196;--rule:#2E323B;--primary:#93B2DC;--primary-hover:#B1C7E6;--primary-tint:#222B3A;--mark:#D79A8C;--error:#E39A90;--success:#8CC7AE;--spine-edge:rgba(255,255,255,.34);color-scheme:dark}}:root[data-theme=dark]{--paper:#15171C;--panel:#1D2027;--ink:#ECE8E1;--muted:#A7A196;--rule:#2E323B;--primary:#93B2DC;--primary-hover:#B1C7E6;--primary-tint:#222B3A;--mark:#D79A8C;--error:#E39A90;--success:#8CC7AE;--spine-edge:rgba(255,255,255,.34);color-scheme:dark}
+@media(max-width:560px){:root{--gutter:20px;--t-display:44px}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.55 var(--font)}
+body>.foot{margin-top:auto}
+a{color:var(--primary);text-decoration:none}a:hover{color:var(--primary-hover);text-decoration:underline;text-underline-offset:4px}
+p a,li>a.in{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}button:disabled{opacity:.4;cursor:default}
+.hidden{display:none!important}.owl.ol{display:block}.owl.od{display:none}.num{font-family:var(--font-lining)}
+/* a tradition's colour as lettering or a dot (style="--c:…"): lighter in dark mode, where the spine colours are too dark to read */
+.tc{--tc:var(--c)}
+.w{max-width:var(--content);width:100%;margin:0 auto;padding:0 var(--gutter)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s-4);border:1px solid var(--primary);border-radius:var(--radius);background:var(--paper);color:var(--primary);font:400 var(--t-body)/1.2 var(--font);white-space:nowrap;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--primary-tint);color:var(--primary);text-decoration:none}
+.btn.pri{padding:var(--s-3) 24px;background:var(--primary);color:var(--paper)}.btn.pri:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:var(--paper)}
+input[type=search],input[type=text],input[type=password],input[type=number],select{min-height:44px;padding:0 var(--s-3);border:1px solid var(--ink);border-radius:var(--radius-panel);background:var(--paper);color:var(--ink);font-size:var(--t-body)}
+::placeholder{color:var(--muted);opacity:1}
+/* dialogs: member sign-in, the annotation token */
+.an-dlg{position:fixed;inset:0;padding:var(--s-4);background:rgba(0,0,0,.35);z-index:30;display:flex;align-items:center;justify-content:center}
+.an-box{background:var(--paper);color:var(--ink);width:100%;max-width:34rem;max-height:100%;overflow:auto;padding:var(--s-6);border:1px solid var(--rule);border-radius:var(--radius-panel)}.an-box h3{margin:0 0 var(--s-3);font-size:var(--t-h3);line-height:1.25;font-weight:normal}.an-box p{margin:0 0 var(--s-3)}.an-box ol{margin:0 0 var(--s-4);padding-left:var(--s-5)}
+.an-box label{display:block;margin:var(--s-3) 0}.an-box input{display:block;width:100%;margin-top:var(--s-1)}.an-box .err{color:var(--error)}.an-box .err:empty{display:none}.an-box input[aria-invalid=true]{border-color:var(--error)}
+.an-row{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-4)}
+/* title area of a page */
+.hero{padding:36px 0 var(--s-6);max-width:none}.hero h1{margin:0;font-size:var(--t-display);font-weight:400;font-style:italic;line-height:1}
+.hero p{margin:var(--s-4) 0 0;font-size:var(--t-lead);line-height:1.5;max-width:34em}.hero p.crumb,.crumb{margin:0 0 var(--s-3);font-size:var(--t-small);line-height:1.45;color:var(--muted)}
+/* top bar: it follows the scroll (#393); on a text's page the text's own toolbar does */
+.site{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--rule)}
+.site .w{display:flex;align-items:center;justify-content:space-between;gap:var(--s-5);height:64px}
+.site a{text-decoration:none}.site .brand{display:inline-flex;align-items:center;gap:var(--s-3);min-height:44px;color:var(--ink);font-size:19px;font-weight:600;line-height:1.1;white-space:nowrap}
+.site .brand .owl{flex:none;width:34px;height:34px}.site .brand:hover{color:var(--ink)}
+.site nav{display:flex;gap:26px;align-self:stretch}.site nav a{display:flex;align-items:center;gap:var(--s-1);color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.site nav a:hover{color:var(--ink);text-decoration:underline}.site nav a[aria-current]{color:var(--ink);border-bottom-color:var(--mark)}
+.mem{font-style:italic;font-size:var(--t-small);color:var(--mark)}
+.site .tools{display:flex;align-items:center;gap:2px}.ico{display:inline-grid;place-items:center;width:44px;height:44px;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer}.ico:hover{color:var(--primary)}
+.site .acct{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-2);color:var(--ink);white-space:nowrap}.site .acct:hover{color:var(--primary);text-decoration:underline}
+.site .menubtn{display:none}.ico .sun{display:none}
+@media screen{.site:has(+.top){position:relative}}
+@media(max-width:1120px){.site .menubtn{display:inline-grid}.site nav{display:none}.site.open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;padding:var(--s-2) var(--gutter) var(--s-4);background:var(--paper);border-bottom:1px solid var(--rule)}
+ .site nav a{min-height:44px;align-self:flex-start}}
+@media(max-width:560px){.site .brand{white-space:normal;font-size:var(--t-body)}.site .brand .owl{width:32px;height:32px}.foot .sig{margin-bottom:0}.foot .sig .owl{height:88px}.site .w{gap:var(--s-2)}.site .acct span,.site .find{display:none}.site .acct{width:44px;justify-content:center}}
+/* footer */
+.foot{background:var(--panel);border-top:1px solid var(--rule)}body>.wrap{width:100%;padding-bottom:var(--s-9)}
+.foot .w{display:grid;grid-template-columns:2fr 1fr 1fr;column-gap:var(--s-8);padding-top:var(--s-7);padding-bottom:var(--s-7);line-height:1.55}
+.foot .sig{grid-column:1/-1;margin-bottom:var(--s-6)}.foot .sig .owl{height:104px}
+.foot h2{margin:0 0 var(--s-2);font-size:18px;font-weight:600;line-height:1.55}.foot p{margin:0 0 var(--s-3);max-width:34em}.foot p.q{color:var(--muted)}
+.foot ul{list-style:none;margin:0;padding:0}.foot li a{display:inline-block;padding:var(--s-1) 0;color:var(--ink)}
+@media(max-width:900px){.foot .w{grid-template-columns:1fr;row-gap:var(--s-6)}}
+@media print{.site,.foot{display:none!important}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tc{--tc:color-mix(in srgb,var(--c) 55%,#fff)}}:root[data-theme=dark] .tc{--tc:color-mix(in srgb,var(--c) 55%,#fff)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ico .sun{display:block}}:root[data-theme=dark] .ico .sun{display:block}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ico .moon{display:none}}:root[data-theme=dark] .ico .moon{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .owl.ol{display:none}}:root[data-theme=dark] .owl.ol{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .owl.od{display:block}}:root[data-theme=dark] .owl.od{display:block}
+
+#stage{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:var(--s-6);width:100%;max-width:1600px;margin:0 auto var(--s-9);padding:0 var(--gutter);height:max(600px,calc(100vh - 88px))}
+#g{min-width:0;min-height:0;overflow:hidden}#g svg{display:block}#g path{cursor:pointer}#g path.gsel{stroke:var(--ink);stroke-width:2.5px}#g text{pointer-events:none;user-select:none;font-family:var(--font)}
+#g .ctr{fill:var(--ink)}#g .ctrn{fill:var(--muted)}#g circle.hub{fill:var(--paper);stroke:var(--rule);cursor:pointer}
+#gp{overflow:auto;background:var(--panel);border-radius:var(--radius-panel);padding:var(--s-4) var(--s-5);font-size:var(--t-small);line-height:1.45;scrollbar-width:thin}
+#gp h2,#gp summary{font-size:var(--t-body);font-weight:400;color:var(--ink);margin:0 0 var(--s-2)}#info h2{margin-top:var(--s-4)}
+#gp details{border-top:1px solid var(--rule);padding-top:var(--s-2);margin-top:var(--s-3)}#gp summary{cursor:pointer;min-height:44px;padding:var(--s-2) 0;margin:0}
+#gp p{margin:var(--s-1) 0;color:var(--muted)}#gp input[type=search]{width:100%;min-width:0}
+#gres{margin-top:var(--s-1)}#gres .k{color:var(--muted);margin:var(--s-3) 0 0}#gres a{display:block;padding:var(--s-1) 0}#gres a small,#info small{color:var(--muted);font-size:inherit}#gres .none{color:var(--muted);padding:var(--s-1) 0}
+.lg{display:flex;flex-direction:column}.lg button{display:flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0;border:0;background:transparent;color:var(--primary);text-align:left;font-size:var(--t-small);line-height:1.25;cursor:pointer}.lg button:hover{text-decoration:underline;text-underline-offset:4px}
+.lg button small{color:var(--muted);margin-left:auto;font:var(--t-small) var(--font-lining)}.lg i{width:12px;height:16px;display:inline-block;flex:none;background:var(--tc)}
+#info{border-top:1px solid var(--rule);margin-top:var(--s-3);padding:var(--s-3) 0}#info:empty{display:none}#info h3{font-size:var(--t-h3);font-weight:400;margin:0 0 var(--s-1);line-height:1.25}
+#info ul{margin:var(--s-1) 0 var(--s-2);padding-left:var(--s-4)}#info li{margin:var(--s-1) 0}#info li a{text-decoration:none}#info li a:hover{text-decoration:underline}#info .en{color:var(--muted);display:block}
+#info .acts{margin:var(--s-3) 0}#info .n{color:var(--muted);font-family:var(--font-lining)}#info .more{border:0;background:transparent;padding:0;min-height:44px;color:var(--primary);cursor:pointer}#info .more:hover{text-decoration:underline}
+#info .tl{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3)}#info .open{margin-left:var(--s-1)}
+#tip{position:fixed;pointer-events:none;background:var(--paper);border:1px solid var(--ink);border-radius:var(--radius-panel);padding:var(--s-2) var(--s-3);font-size:var(--t-small);line-height:1.45;z-index:20;max-width:22rem}#tip b{font-weight:400}#tip small{font-size:inherit;color:var(--muted)}
+@media(max-width:900px){#stage{grid-template-columns:minmax(0,1fr);height:auto}#g{order:-1;height:min(100vw,70vh)}#gp{max-height:70vh}}
+</style><link rel="icon" href="owl/owl-tab.png" type="image/png" sizes="32x32"><link rel="icon" href="owl/owl-tab.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="owl/owl-phone.png"><script>try{var d=document.documentElement,t=localStorage.getItem('iwg-theme'),f=localStorage.getItem('iwg-fs');if(t)d.dataset.theme=t;if(f)d.style.setProperty('--fs',f)}catch(e){}</script><script>(function(){try{var S=sessionStorage,P=function(u){return new URL(u,location.href).pathname.replace(/index\.html$/,'')};
+function lab(){var on=function(i){var e=document.getElementById(i);return e&&!e.classList.contains('hidden')},h=location.hash,x;
+ if(on('v-author')){x=document.querySelector('#v-author h1');x=x?x.textContent.trim():'';return x||'Library'}
+ if(on('v-new'))return 'Recently added';if(on('v-search'))return 'Corpus search';if(on('v-res'))return 'Machine study resources';if(on('v-lib'))return h=='#holdings'?'Full holdings':'Library';
+ x=document.querySelector('.top h1, .hero h1');x=(x?x.textContent:document.title).split(' — ')[0].trim();return x.length>70?x.slice(0,68)+'…':x}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!='_self'))return;var u=new URL(a.href,location.href);
+ if(u.origin!=location.origin||P(u.href)==P(location.href))return;S.setItem('iwg-back:'+P(u.href),JSON.stringify({u:location.href,t:lab()}))},true);
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('a.back'),r=S.getItem('iwg-back:'+P(location.href));if(!b||!r)return;r=JSON.parse(r);if(!r.u||P(r.u)==P(location.href))return;b.href=r.u;b.textContent=b.closest('.crumb')?r.t:'Back to '+r.t})}catch(e){}})()</script></head><body class="gpage"><header class="site"><div class="w"><a class="brand" href="index.html"><img class="owl ol" src="owl/owl-icon-light.svg" alt="" loading="lazy"><img class="owl od" src="owl/owl-icon-dark.svg" alt="" loading="lazy"><span>Idealisms Working Group</span></a><nav id="sitenav" aria-label="Sections"><a data-v="lib" href="index.html">Library</a><a data-v="new" href="index.html#new">Recently added</a><a data-v="search" href="index.html#search">Corpus search</a><a data-v="res" href="index.html#resources">Machine study resources <span class="mem">members</span></a></nav><div class="tools"><a class="ico find" href="index.html#search" aria-label="Search the corpus"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx=11 cy=11 r=7 /><path d="M20 20l-4-4"/></svg></a><button class="ico" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx=12 cy=12 r=4 /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><a class="acct" data-account href="index.html#sign-in" aria-label="Sign in"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x=5 y=11 width=14 height=10 rx=1.5 /><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Sign in</span></a><button class="ico menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sitenav"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header><div class="w"><div class="hero"><p class="crumb"><a class="back" href="index.html">Library</a></p><h1>Map of the library</h1><p>Every text is one arc of the outer ring; inward, its collection, its author and its genre.</p></div></div><main id="stage"><div id="g"></div><aside id="gp"><h2><label for="gq">Find a text, author, thinker or term</label></h2><input id="gq" type="search" placeholder="Search (/)"><div id="gres"></div>
+<div id="info"><p class="hint">Click a genre or an author to zoom in, the centre to zoom out; click a text for its details, and again to open it. A thinker or a term found above lights the texts that name or use it.</p></div>
+<details open><summary>Genres</summary><div class="lg" id="glg"></div></details>
+<p id="gstat"></p></aside></main><div id="tip" class="hidden"></div><script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script>const SPINE={"Adolfo Menéndez Samará": "#32466A", "Alejandro Korn": "#3A3F65", "Alejandro O. Deustua": "#3A3F65", "Alonso de la Vera Cruz": "#9E4E42", "Alexander Gottlieb Baumgarten": "#406D4A", "Andrés Bello": "#9E4E42", "Andrés de Guevara y Basoazábal": "#9E4E42", "Anselm of Canterbury": "#463B4C", "Anton Bullinger": "#126163", "Antonio Caso": "#3A3F65", "Antonio Rubio": "#9E4E42", "Aristotle": "#443C60", "Arthur Schopenhauer": "#1D546C", "August Stadler": "#284D6C", "Auguste Comte": "#135B69", "Augusto Salazar Bondy": "#3B3D42", "Bartolomé de las Casas": "#9E4E42", "Baruch de Spinoza": "#974E29", "Bernard Bolzano": "#32466A", "Boethius": "#463B4C", "Boethius of Dacia": "#463B4C", "C. G. Bardili": "#2E6A53", "Carl Daub": "#126163", "Carl du Prel": "#1D546C", "Carl Friedrich Göschel": "#126163", "Carl Gustav Carus": "#1D546C", "Carlos Vaz Ferreira": "#3A3F65", "Caspar Friedrich Wolff": "#406D4A", "Christiaan Huygens": "#974E29", "Christian August Crusius": "#406D4A", "Christian Friedrich Gockel": "#2E6A53", "Christian Garve": "#406D4A", "Christian Wolff": "#406D4A", "Christoph Girtanner": "#406D4A", "Christopher Wren": "#974E29", "David Hume": "#974E29", "Domingo Faustino Sarmiento": "#9E4E42", "Domingo de Soto": "#463B4C", "Edgar Dacqué": "#1D546C", "Eduard von Hartmann": "#1D546C", "Emil Lask": "#284D6C", "Enrique José Varona": "#135B69", "Ernst Friedrich Apelt": "#2E6A53", "Ernst Kapp": "#126163", "Ernst Platner": "#406D4A", "Erwin Rohde": "#1D546C", "Esteban Echeverría": "#9E4E42", "Eugenio María de Hostos": "#135B69", "Felipe Guaman Poma de Ayala": "#9E4E42", "Fernando Ortiz": "#3B3D42", "Francesco Saverio Clavigero": "#9E4E42", "Francisco de Paula González Vigil": "#9E4E42", "Francisco de Vitoria": "#463B4C", "Francisco Giner de los Ríos": "#1D665C", "Francisco Miró Quesada Cantuarias": "#32466A", "Francisco Romero": "#32466A", "Francisco Suárez": "#463B4C", "François Hemsterhuis": "#406D4A", "Franz Brentano": "#32466A", "Franz Chlebik": "#126163", "Franz Exner": "#32466A", "Franz von Baader": "#1D665C", "Friedrich Adolf Trendelenburg": "#126163", "Friedrich Christian Baumeister": "#406D4A", "Friedrich Engels": "#126163", "Friedrich Heinrich Jacobi": "#2E6A53", "Friedrich Hölderlin": "#1D665C", "Friedrich Nietzsche": "#1D546C", "Friedrich Schiller": "#1D665C", "Friedrich Schlegel": "#1D665C", "Friedrich Schleiermacher": "#1D665C", "Friedrich Wilhelm Joseph Schelling": "#1D665C", "Félix Ravaisson": "#1D546C", "Félix Varela": "#9E4E42", "G. W. F. Hegel": "#126163", "Gabino Barreda": "#135B69", "Galileo Galilei": "#974E29", "Gaunilo of Marmoutiers": "#463B4C", "Georg Andreas Gabler": "#126163", "Georg Forster": "#406D4A", "Georg Friedrich Meier": "#406D4A", "Georg Michael Klein": "#1D665C", "Georg Samuel Albert Mellin": "#2E6A53", "Gerda Walther": "#32466A", "Johann August Eberhard": "#406D4A", "Johann Friedrich Blumenbach": "#406D4A", "Johann Georg Hamann": "#2E6A53", "Manuel Abad y Queipo": "#9E4E42", "Max Scheler": "#32466A", "Edith Stein": "#32466A", "Edmund Husserl": "#32466A", "Eduard Zeller": "#284D6C", "Giambattista Vico": "#974E29", "Gottfried Ploucquet": "#406D4A", "Gottfried Wilhelm Leibniz": "#974E29", "Gotthilf Heinrich von Schubert": "#1D665C", "Gotthold Ephraim Lessing": "#406D4A", "Gottlieb Ernst August Mehmel": "#2E6A53", "Gottlob Ernst Schulze": "#2E6A53", "Guillaume Tiberghien": "#1D665C", "Gustav Biedermann": "#126163", "Gustav Theodor Fechner": "#1D665C", "Hans Pichler": "#32466A", "Hedwig Conrad-Martius": "#32466A", "Heinrich Adam Meißner": "#406D4A", "Heinrich Gustav Hotho": "#126163", "Heinrich Ritter": "#126163", "Heinrich Theodor Rötscher": "#126163", "Herbert Spencer": "#135B69", "Hermann Friedrich Wilhelm Hinrichs": "#126163", "Hermann Samuel Reimarus": "#406D4A", "Hermann Wilhelm Ernst von Keyserlingk": "#1D665C", "Hermilio Valdizán": "#32466A", "Honorio Delgado": "#32466A", "Honoré Fabri": "#974E29", "Ignaz Thanner": "#1D665C", "Immanuel Kant": "#2E6A53", "Inca Garcilaso de la Vega": "#9E4E42", "Isaac Newton": "#974E29", "J. J. Bachofen": "#1D546C", "Jacob Sigismund Beck": "#2E6A53", "Jakob Böhme": "#1D665C", "Jakob Friedrich Fries": "#2E6A53", "Jakob Hermann": "#974E29", "Jakob Hermann Obereit": "#2E6A53", "Jean Paul": "#1D665C", "Jean le Rond d'Alembert": "#974E29", "Jerónimo Moreno": "#9E4E42", "Johann Baptist Schad": "#1D665C", "Johann Bernhard Merian": "#406D4A", "Johann Christoph Sturm": "#974E29", "Johann Eduard Erdmann": "#126163", "Johann Georg Heinrich Feder": "#406D4A", "Johann Gottfried Carl Christian Kiesewetter": "#2E6A53", "Johann Gottfried Herder": "#406D4A", "Johann Gottlieb Buhle": "#2E6A53", "Johann Kaspar Götz": "#1D665C", "Johann Gottlieb Fichte": "#1D665C", "Johann Gustav Droysen": "#1D546C", "Johann Heinrich Lambert": "#406D4A", "Johann Heinrich Tieftrunk": "#2E6A53", "Johann Nicolaus Tetens": "#406D4A", "Johann Peter Reusch": "#406D4A", "Johann Wolfgang von Goethe": "#1D665C", "Johannes Marcus Marci": "#974E29", "Johannes Schlaf": "#1D546C", "Johannes Tauler": "#1D665C", "John Buridan": "#463B4C", "John Duns Scotus": "#463B4C", "John Wallis": "#974E29", "José Agustín Caballero": "#9E4E42", "José Carlos Mariátegui": "#3B3D42", "José de la Luz y Caballero": "#9E4E42", "Juan Bautista Alberdi": "#9E4E42", "José Enrique Rodó": "#3A3F65", "José Gaos": "#32466A", "José María Luis Mora": "#9E4E42", "José Vasconcelos": "#3A3F65", "José Victorino Lastarria": "#135B69", "José de Acosta": "#9E4E42", "Juan Benito Díaz de Gamarra": "#9E4E42", "Juan de Zumárraga": "#9E4E42", "Juan Ginés de Sepúlveda": "#9E4E42", "Juan Huarte de San Juan": "#974E29", "Juan Zapata y Sandoval": "#9E4E42", "Juan de Betanzos": "#9E4E42", "Juan de Mariana": "#463B4C", "Julián Sanz del Río": "#1D665C", "Julius Schaller": "#126163", "Justo Sierra": "#135B69", "Karl Christian Friedrich Krause": "#1D665C", "Karl Joël": "#1D546C", "Karl Leonhard Reinhold": "#2E6A53", "Karl Ludwig Michelet": "#126163", "Karl Philipp Moritz": "#406D4A", "Karl Rosenkranz": "#126163", "Kazimierz Twardowski": "#32466A", "Leonhard Euler": "#974E29", "Leopold Dorotheus von Henning": "#126163", "Leopold George": "#126163", "Ludwig Feuerbach": "#126163", "Ludwig Klages": "#1D546C", "Ludwig Noack": "#126163", "Luis Villoro": "#32466A", "Manuel Gamio": "#3B3D42", "Manuel González Prada": "#135B69", "Mariano Iberico": "#3A3F65", "Martin Heidegger": "#32466A", "Martin Knutzen": "#406D4A", "Melchior Palágyi": "#1D546C", "Melchor Cano": "#463B4C", "Michael Christoph Hanov": "#406D4A", "Michael Gottlieb Hansch": "#406D4A", "Michel de Montaigne": "#3A3F65", "Miguel Hidalgo y Costilla": "#9E4E42", "Miguel Sánchez": "#9E4E42", "Moses Mendelssohn": "#406D4A", "Nelly Festini Illich": "#3B3D42", "Nicholas of Cusa": "#463B4C", "Nicolás Gómez Dávila": "#3B3D42", "Novalis (Friedrich von Hardenberg)": "#1D665C", "Otto Weininger": "#1D546C", "Paul Natorp": "#284D6C", "Pedro de Córdoba": "#9E4E42", "Peter Abelard": "#463B4C", "Pedro Henríquez Ureña": "#3A3F65", "Pedro Zulen": "#3B3D42", "Philipp Marheineke": "#126163", "Philipp Steinmeyer": "#406D4A", "Pierre-Louis Moreau de Maupertuis": "#974E29", "Pietro Pomponazzi": "#463B4C", "Plato": "#443C60", "Rabindranath Tagore": "#1D546C", "René Descartes": "#974E29", "Rosario Castellanos": "#3B3D42", "Salomon Maimon": "#2E6A53", "Samuel König": "#974E29", "Samuel Taylor Coleridge": "#1D665C", "Simón Bolívar": "#9E4E42", "Sor Juana Inés de la Cruz": "#9E4E42", "Sor Margarita de Jesús": "#9E4E42", "Thaddäus Anselm Rixner": "#1D665C", "Theodor Haering": "#284D6C", "Theodor Lipps": "#32466A", "Theodor von Varnbüler": "#1D665C", "Thomas Aquinas": "#463B4C", "Thomas Hobbes": "#974E29", "Thomas de Vio Cajetan": "#463B4C", "Unsigned press report": "#3A3F65", "Georg Simmel": "#1D546C", "Wilhelm Dilthey": "#1D546C", "Wilhelm Martin Joachim Rosenkrantz": "#126163", "Willem Jacob 's Gravesande": "#974E29", "William of Ockham": "#463B4C", "Zacharias Joachim Cleve": "#406D4A", "Henri Bergson": "#1D546C", "Émile Boutroux": "#1D546C", "Ernst Cassirer": "#284D6C", "Helmuth Plessner": "#32466A"};
+(function(){
+const el=document.getElementById('g'),doc=document.documentElement,css=v=>getComputedStyle(doc).getPropertyValue(v).trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ß/g,'ss');
+// a genre's colour: the shelf colour of the tradition most of its texts are in (authors.json, through their authors)
+let GC=[];const genreColour=c=>{const n=new Map();c.leaves().forEach(l=>{const k=SPINE[l.data.node.author]||'#55524C';n.set(k,(n.get(k)||0)+1)});return [...n].sort((a,b)=>b[1]-a[1])[0][0]};
+const LANGN={de:'German',es:'Spanish',fr:'French',it:'Italian',la:'Latin',hu:'Hungarian',en:'English',el:'Greek',pt:'Portuguese',grc:'Ancient Greek'};
+const href=n=>n.id.split('/').map(encodeURIComponent).join('/')+'.html';
+const dark=()=>doc.dataset.theme?doc.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+let data=null,T=null,root=null,cur=null,sel=null,lit=null,VIS=4,radius=300,ringW=75,svg,g,path,label,hub,ctr,arc;
+const byId=new Map(),leafOf=new Map();   // byId: node id -> data node; leafOf: text id -> its arc in the hierarchy
+const q=document.getElementById('gq'),res=document.getElementById('gres'),info=document.getElementById('info'),tip=document.getElementById('tip');
+// ---- the term index (terms.json; the members' copy when members.js is in members' mode) ----
+let tload=null;const tget=p=>(window.membersGet?window.membersGet(p).then(r=>r.ok?r.json():Promise.reject()):Promise.reject()).catch(()=>fetch(p).then(r=>r.json()));
+function terms(){if(tload)return tload;return tload=tget('terms.json').then(t=>{t.slug=t.texts.map(x=>x[0]);t.byKey=new Map(t.terms.map((x,i)=>[x[0],i]));t.folded=t.terms.map(x=>fold(x[0]));
+ t.ofText=new Map(t.texts.map((x,i)=>[x[0],x[1]]));T=t;return t})}
+const tname=i=>T.terms[i][1],tdf=i=>T.terms[i][3].length,ttot=i=>T.terms[i][3].reduce((s,p)=>s+p[1],0);
+const termNode=key=>{const i=T.byKey.get(key),t=T.terms[i];return{id:'t:'+key,kind:'term',key,label:t[1],lang:t[2],i}};
+// ---- the tree: library > genre > author > collection (where there is one) > text ----
+function tree(){const mk=(name,kind)=>({name,kind,children:[]}),get=(p,name,kind)=>{let c=p.children.find(x=>x.name===name&&x.kind===kind);if(!c)p.children.push(c=mk(name,kind));return c};
+ const r=mk('Library','root');byId.clear();leafOf.clear();
+ data.nodes.forEach(n=>{byId.set(n.id,n);if(n.kind!=='text')return;const a=get(get(r,n.genre||'Other','genre'),n.author||'Anonymous','author');(n.coll?get(a,n.coll,'coll'):a).children.push({name:n.label,kind:'text',node:n,value:1})});
+ root=d3.hierarchy(r).sum(d=>d.value).sort((a,b)=>(a.children||b.children)?(b.value-a.value||a.data.name.localeCompare(b.data.name)):(((a.data.node.y||9e9)-(b.data.node.y||9e9))||a.data.name.localeCompare(b.data.name)));
+ VIS=root.height;d3.partition().size([2*Math.PI,root.height+1])(root);
+ root.each(d=>{d.current=d;if(d.parent)d.odd=d.parent.children.indexOf(d)%2});root.children.forEach((c,i)=>c.each(d=>d.gi=i));root.leaves().forEach(d=>leafOf.set(d.data.node.id,d));
+ const nt=root.value,na=new Set(data.nodes.filter(n=>n.kind==='text').map(n=>n.author)).size;
+ document.getElementById('gstat').textContent=`${nt} texts by ${na} authors in ${root.children.length} genres`;
+ GC=root.children.map(genreColour);const lg=document.getElementById('glg');lg.innerHTML=root.children.map((c,i)=>`<button type="button" class="tc" style="--c:${GC[i]}" data-i="${i}"><i></i>${esc(c.data.name)}<small>${c.value}</small></button>`).join('');
+ lg.querySelectorAll('button').forEach(s=>s.onclick=()=>zoom(root.children[+s.dataset.i]))}
+// ---- colour and labels ----
+function color(d){if(!d.depth)return css('--paper');const c=d3.hsl(GC[d.gi]),k=dark(),up=(d.depth-1)*(k?.07:.09)+(d.odd?.045:0);
+ c.l=k?Math.min(.66,Math.max(.36,c.l)+up):Math.min(.82,c.l+up);return c.formatHex()}
+const inkOn=d=>d3.lab(color(d)).l>49.4?'#000':'#fff'; // the side of 49.4 that keeps 4.5:1 on any arc
+const arcVisible=t=>t.y1<=VIS&&t.y0>=1&&t.x1>t.x0;
+const labelVisible=t=>arcVisible(t)&&(t.x1-t.x0)*(t.y0+t.y1)/2*ringW>11;
+const labelT=t=>{const x=(t.x0+t.x1)/2*180/Math.PI,y=(t.y0+t.y1)/2*ringW;return`rotate(${x-90}) translate(${y},0) rotate(${x<180?0:180})`};
+const dimmed=d=>lit&&!d.litN;const opac=(t,d)=>arcVisible(t)?(dimmed(d)?.14:1):0;
+function trunc(s){const n=Math.max(4,Math.floor((ringW-10)/5.6));return s.length>n?s.slice(0,n-1)+'…':s}
+function relit(){root.eachAfter(d=>d.litN=d.children?d3.sum(d.children,c=>c.litN):(lit&&lit.has(d.data.node.id)?1:0));path.classed('gsel',d=>sel&&d.data.node&&d.data.node.id===sel.id)}
+function fade(){path.transition().duration(300).attr('fill-opacity',d=>opac(d.current,d)).attr('pointer-events',d=>arcVisible(d.current)?'auto':'none')}
+// ---- layout: the circle fills what the panel leaves free ----
+function size(){const w=el.clientWidth,h=el.clientHeight,x0=0,top=0,aw=w,ah=h;radius=Math.max(60,Math.min(aw,ah)/2-14);ringW=rw(cur);
+ svg.attr('width',w).attr('height',h);g.attr('transform',`translate(${x0+aw/2},${top+ah/2})`);
+ arc=d3.arc().startAngle(d=>d.x0).endAngle(d=>d.x1).padAngle(d=>(d.x1-d.x0)*ringW*d.y1>6?.0025:0).padRadius(radius*1.5).innerRadius(d=>d.y0*ringW).outerRadius(d=>Math.max(d.y0*ringW,d.y1*ringW-1));
+ path.attr('d',d=>arc(d.current)).attr('fill-opacity',d=>opac(d.current,d));label.text(d=>trunc(d.data.name)).attr('font-size',d=>d.data.kind==='text'?11:12).attr('transform',d=>labelT(d.current)).attr('fill-opacity',d=>+labelVisible(d.current));
+ hub.attr('r',ringW-2);centre()}
+function centre(){const d=cur,lines=[],words=(d.depth?d.data.name:'Library').split(' ');let l='';const max=Math.max(8,Math.floor((ringW*1.7)/7.4));
+ words.forEach(w=>{if((l+' '+w).trim().length>max&&l){lines.push(l);l=w}else l=(l+' '+w).trim()});if(l)lines.push(l);const ls=lines.slice(0,3);
+ ctr.selectAll('*').remove();ls.forEach((t,i)=>ctr.append('text').attr('class','ctr').attr('text-anchor','middle').attr('font-size',Math.min(17,ringW/5)).attr('y',(i-(ls.length-1)/2)*18-6).text(t));
+ ctr.append('text').attr('class','ctrn').attr('text-anchor','middle').attr('font-size',13).attr('y',(ls.length-1)/2*18+16).text(`${d.value} text${d.value===1?'':'s'}${d.depth?', click to go up':''}`)}
+// ---- zoom: the clicked arc's children become the inner ring ----
+const rw=p=>radius/(Math.max(1,Math.min(VIS,p.height))+1);   // the hub and the rings below the one zoomed to share the radius
+function zoom(p){if(!p||p===cur)return false;cur=p;hub.datum(p.parent||root);
+ root.each(d=>d.target={x0:Math.max(0,Math.min(1,(d.x0-p.x0)/(p.x1-p.x0)))*2*Math.PI,x1:Math.max(0,Math.min(1,(d.x1-p.x0)/(p.x1-p.x0)))*2*Math.PI,y0:Math.max(0,d.y0-p.depth),y1:Math.max(0,d.y1-p.depth)});
+ const t=g.transition().duration(650),ri=d3.interpolate(ringW,rw(p));t.tween('ring',()=>x=>{ringW=ri(x)}).on('end',()=>{label.text(d=>trunc(d.data.name));centre()});hub.transition(t).attr('r',rw(p)-2);
+ path.transition(t).tween('data',d=>{const i=d3.interpolate(d.current,d.target);return t=>d.current=i(t)}).filter(function(d){return +this.getAttribute('fill-opacity')||arcVisible(d.target)})
+  .attr('fill-opacity',d=>opac(d.target,d)).attr('pointer-events',d=>arcVisible(d.target)?'auto':'none').attrTween('d',d=>()=>arc(d.current));
+ label.filter(function(d){return +this.getAttribute('fill-opacity')||labelVisible(d.target)}).transition(t).attr('fill-opacity',d=>+labelVisible(d.target)).attrTween('transform',d=>()=>labelT(d.current));
+ centre();return true}
+const within=(d,p)=>{for(let x=d;x;x=x.parent)if(x===p)return true;return false};
+// ---- the panel: what is selected ----
+const mention=id=>data.links.filter(l=>(l.source.id||l.source)===id&&l.kind==='mentions'),named=id=>data.links.filter(l=>(l.target.id||l.target)===id&&l.kind==='mentions');
+const node=id=>byId.get(id)||(id.startsWith('t:')&&T&&T.byKey.has(id.slice(2))?termNode(id.slice(2)):null);
+const li=(t,n,extra='')=>`<li><a href="#" data-id="${esc(t.id)}">${t.kind==='text'?esc(t.author)+', <i>'+esc(t.label)+'</i>':esc(t.label)}</a>${t.year&&t.kind==='text'?' <small>('+esc(t.year)+')</small>':''}${n?' <span class="n">×'+n+'</span>':''}${extra}</li>`;
+const expanded=new Set();let listMax=25;
+const list=(items,max=25)=>{const m=listMax||max;return `<ul>${items.slice(0,m).join('')}</ul>`+(items.length>m?`<button type="button" class="more" data-more="1">Show ${items.length-m} more</button>`:'')};
+function show(n){if(!n){info.innerHTML='';return}let h='';listMax=expanded.has(n.id)?1e9:0;
+ if(n.kind==='text'){const th=mention(n.id).sort((a,b)=>b.n-a.n).map(l=>li(node(l.target.id||l.target),l.n));const ct=T&&T.ofText.get(n.id)||[];
+  h=`<h3><a href="${href(n)}">${esc(n.label)}</a>${n.private?' <span class="mem">members</span>':''}</h3>${n.en?`<span class="en">${esc(n.en)}</span>`:''}<p class="meta">${esc(n.author)}${n.year?', '+esc(n.year):''}. ${esc(LANGN[n.lang]||n.lang)}, ${esc(n.genre)}${n.coll?', '+esc(n.coll):''}${n.pages&&n.pages!=='0'?', '+esc(n.pages)+' pp.':''}</p><div class="acts"><a class="btn pri" href="${href(n)}">Open the text</a></div>`
+   +(ct.length?`<h2>Characteristic terms</h2><div class="tl">${ct.map(i=>`<a href="#" data-term="${esc(T.terms[i][0])}" title="${LANGN[T.terms[i][2]]||T.terms[i][2]}, in ${tdf(i)} texts">${esc(tname(i))}</a>`).join('')}</div>`:'')
+   +(th.length?`<h2>Thinkers it names</h2>${list(th)}`:'<p>Names no thinker of the map three times.</p>')}
+ else if(n.kind==='thinker'){const w=data.links.filter(l=>(l.target.id||l.target)===n.id&&l.kind==='wrote').map(l=>node(l.source.id||l.source)).sort((a,b)=>(a.y||9e9)-(b.y||9e9)),m=named(n.id).sort((a,b)=>b.n-a.n);
+  h=`<h3>${esc(n.label)}</h3><p class="meta">${w.length?w.length+' text'+(w.length>1?'s':'')+' in the library':'not an author in the library'}${m.length?', named in '+m.length+' text'+(m.length>1?'s':''):''}, lit on the map</p>`
+   +(w.length?`<h2>Texts in the library</h2>${list(w.map(t=>li(t)),15)}`:'')+(m.length?`<h2>Named in</h2>${list(m.map(l=>li(node(l.source.id||l.source),l.n)))}`:'')}
+ else{const t=T.terms[n.i],ps=[...t[3]].sort((a,b)=>b[1]-a[1]);const items=ps.map(([ti,c])=>{const x=node(T.slug[ti]);return x?li(x,c,` <a class="open" href="${href(x)}?q=${encodeURIComponent(t[1])}" title="Open the text at this term">open</a>`):''}).filter(Boolean);
+  h=`<h3>${esc(t[1])}</h3><p class="meta">${LANGN[t[2]]||t[2]}, in ${t[3].length} text${t[3].length>1?'s':''}, ${ttot(n.i)} occurrences, counting only texts where it is among the most frequent words; lit on the map</p><h2>Texts using it</h2>${list(items,30)}`}
+ info.innerHTML=h;
+ info.querySelectorAll('a[data-id]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=node(a.dataset.id);if(t)pick(t,true)});
+ info.querySelectorAll('a[data-term]').forEach(a=>a.onclick=e=>{e.preventDefault();pick(termNode(a.dataset.term),true)});
+ info.querySelectorAll('[data-more]').forEach(m=>m.onclick=()=>{expanded.add(n.id);show(n)})}
+// select: a text is lit and its author's arc brought in; a thinker or a term lights every text linked to it; a second click on a text opens it
+function pick(n,fromPanel){if(n&&sel&&sel.id===n.id&&n.kind==='text'&&!fromPanel){location.href=href(n);return}
+ sel=n;
+ if(!n)lit=null;else if(n.kind==='text')lit=new Set([n.id]);else if(n.kind==='thinker')lit=new Set(data.links.filter(l=>(l.target.id||l.target)===n.id).map(l=>l.source.id||l.source));
+ else lit=new Set(T.terms[n.i][3].map(([ti])=>T.slug[ti]));
+ show(n);relit();try{history.replaceState(null,'',n?'#'+(n.kind==='term'?'t:'+n.key:n.id):location.pathname)}catch(e){}
+ let z=false;if(n&&n.kind==='text'){const d=leafOf.get(n.id);if(d&&fromPanel){let p=d.parent;while(p.depth>2)p=p.parent;z=zoom(p)}}   // chosen from the panel: its author's arcs, so the title can be read
+ else if(n)z=zoom(root);
+ if(!z)fade()}   // the zoom carries the new opacities itself; two transitions on the arcs would cut each other short
+// ---- search: thinkers, texts and terms, prefixes first ----
+function search(){const t=fold(q.value.trim());if(t.length<2){res.innerHTML='';return}
+ const rank=s=>{const f=fold(s);return f===t?0:f.startsWith(t)?1:f.split(/\s+/).some(w=>w.startsWith(t))?2:f.includes(t)?3:9};
+ const th=data.nodes.filter(n=>n.kind==='thinker').map(n=>[rank(n.label),n]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||b[1].deg-a[1].deg).slice(0,6);
+ const tx=data.nodes.filter(n=>n.kind==='text').map(n=>[Math.min(rank(n.label),rank(n.author||''),rank(n.en||'')),n]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(a[1].y||9e9)-(b[1].y||9e9)).slice(0,8);
+ let tm=[];if(T&&t.length>=3){T.folded.forEach((f,i)=>{if(f.startsWith(t))tm.push([f===t?0:1,i])});if(tm.length<3)T.folded.forEach((f,i)=>{if(!f.startsWith(t)&&f.includes(t))tm.push([2,i])});tm.sort((a,b)=>a[0]-b[0]||tdf(b[1])-tdf(a[1]));tm=tm.slice(0,8)}
+ const sec=(k,items)=>items.length?`<div class="k">${k}</div>${items}`:'';
+ res.innerHTML=sec('Thinkers',th.map(([,n])=>`<a href="#" data-id="${esc(n.id)}"><b>${esc(n.label)}</b> <small>${n.deg} texts</small></a>`).join(''))
+  +sec('Texts',tx.map(([,n])=>`<a href="#" data-id="${esc(n.id)}" class="t">${esc(n.author)}, <i>${esc(n.label)}</i>${n.year?' <small>('+esc(n.year)+')</small>':''}</a>`).join(''))
+  +sec('Terms',tm.map(([,i])=>`<a href="#" data-term="${esc(T.terms[i][0])}">${esc(tname(i))} <small>${LANGN[T.terms[i][2]]||T.terms[i][2]}, ${tdf(i)} text${tdf(i)>1?'s':''}</small></a>`).join(''))
+  +(!th.length&&!tx.length&&!tm.length?`<div class="none">${T?'nothing matches':'no text or thinker matches; the terms are still loading'}</div>`:'');
+ res.querySelectorAll('a[data-id]').forEach(a=>a.onclick=e=>{e.preventDefault();res.innerHTML='';pick(node(a.dataset.id),true)});
+ res.querySelectorAll('a[data-term]').forEach(a=>a.onclick=e=>{e.preventDefault();res.innerHTML='';pick(termNode(a.dataset.term),true)})}
+q.oninput=()=>{search();if(!T&&q.value.trim().length>=3)terms().then(search)};
+q.onfocus=()=>search();q.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}else if(e.key==='Escape'){q.value='';res.innerHTML='';q.blur()}};
+document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName))return;if(e.key==='/'){e.preventDefault();q.focus();q.select()}else if(e.key==='Escape'&&root){pick(null);zoom(root)}});
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;if(h.startsWith('t:'))terms().then(()=>{if(T.byKey.has(h.slice(2)))pick(termNode(h.slice(2)),true)});else{const n=node(h);if(n)pick(n,true)}}
+// ---- the map ----
+window.drawGraph=function(d){data=d;tree();cur=root;el.innerHTML='';
+ svg=d3.select(el).append('svg');g=svg.append('g');
+ path=g.append('g').selectAll('path').data(root.descendants().slice(1)).join('path').attr('fill',color)
+  .on('click',(e,d)=>{if(d.data.kind==='text')pick(d.data.node);else zoom(d)})
+  .on('mouseenter',(e,d)=>{const n=d.data.node;tip.innerHTML=n?`<b>${esc(n.author)}</b>, <i>${esc(n.label)}</i>${n.year?' ('+esc(n.year)+')':''}${n.private?' <span class="mem">members</span>':''}<br><small>${esc(LANGN[n.lang]||n.lang)}, ${esc(n.genre)}. ${sel&&sel.id===n.id?'Click again to open':'Click for details'}</small>`
+   :`<b>${esc(d.data.name)}</b>, ${d.value} text${d.value>1?'s':''}<br><small>${{genre:'Genre',author:'Author',coll:'Collection'}[d.data.kind]}${d.data.kind==='genre'?'':', '+esc(d.parent.data.name)}. Click to zoom in</small>`;tip.classList.remove('hidden')})
+  .on('mouseleave',()=>tip.classList.add('hidden'));
+ path.append('title').text(d=>d.data.name);
+ label=g.append('g').selectAll('text').data(root.descendants().slice(1)).join('text').attr('dy','0.35em').attr('text-anchor','middle').attr('fill',inkOn);
+ hub=g.append('circle').attr('class','hub').datum(root).on('click',(e,d)=>zoom(d));ctr=g.append('g').style('pointer-events','none');
+ size();terms().then(()=>{if(q.value.trim().length>=3)search();if(sel)show(sel)});fromHash();
+ const theme=()=>{path.attr('fill',color);label.attr('fill',inkOn)};new MutationObserver(theme).observe(doc,{attributes:true});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme)};
+el.addEventListener('mousemove',e=>{tip.style.left=Math.min(innerWidth-360,e.clientX+14)+'px';tip.style.top=(e.clientY+12)+'px'});
+addEventListener('resize',()=>{if(root)size()});
+addEventListener('hashchange',fromHash);
+fetch('graph.json').then(r=>r.json()).then(d=>{if(!window.graphFromMembers)drawGraph(d)});   // members.js may draw the members' graph instead
+})();
+</script><footer class="foot"><div class="w"><div class="sig"><img class="owl ol" src="owl/owl-with-name-light.svg" alt="" loading="lazy"><img class="owl od" src="owl/owl-with-name-dark.svg" alt="" loading="lazy"></div><section><h2>Members</h2><p>Some texts, and the group’s notes, are for members of the working group. <a data-account href="index.html#sign-in">Sign in once</a> in this browser and they appear beside the public ones.</p><p class="q">Translations are machine-made and model-reviewed, not human-revised; each page says where its text comes from.</p></section><section><h2>Explore</h2><ul><li><a href="graph.html">Map of the library</a></li><li><a href="concept_web.html">Concept web</a></li><li><a href="index.html#new">Recently added</a></li></ul></section><section><h2>Browse</h2><ul><li><a href="index.html#holdings">Full holdings</a></li><li><a href="index.html#traditions">Tradition libraries</a></li><li><a href="index.html#libraries">Curated author libraries</a></li></ul></section></div></footer><script>
+(function(){const d=document.documentElement,s=document.querySelector('.site');if(!s)return;const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ const m=s.querySelector('.menubtn'),open=v=>{s.classList.toggle('open',v);m.setAttribute('aria-expanded',v);m.setAttribute('aria-label',v?'Close menu':'Open menu')};
+ m.onclick=()=>open(!s.classList.contains('open'));s.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&s.classList.contains('open')){open(false);m.focus()}});
+ const th=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)'),dark=()=>d.dataset.theme?d.dataset.theme==='dark':mq.matches;
+ const show=()=>{th.title=(dark()?'Light':'Dark')+' mode (d)'};
+ const flip=()=>{const t=dark()?'light':'dark',sys=t===(mq.matches?'dark':'light');if(sys)delete d.dataset.theme;else d.dataset.theme=t;try{sys?localStorage.removeItem('iwg-theme'):localStorage.setItem('iwg-theme',t)}catch(e){}show()};
+ th.onclick=flip;mq.addEventListener('change',show);show();
+ document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='d'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!t.isContentEditable)flip()});
+ if(ls('annot-token'))document.querySelectorAll('[data-account]').forEach(a=>{const x=a.querySelector('span')||a;x.textContent='Sign out';if(a.classList.contains('acct'))a.setAttribute('aria-label','Sign out')});
+})();
+</script><script>window.MEMBERS={"repo": "idealisms-wg/idealisms-working-group-private", "branch": "members-site", "base": "/idealisms-working-group/"}</script><script src="members.js"></script></body></html>
